@@ -49,15 +49,15 @@ export default function App(){
                     <> 
                         
                         {
-                            notes && notes.map((note)=>
+                            notes.length !== 0 ? (notes.map((note)=>
                                 (
                                     note.id !== isId ?<Card title={note.title} description={note.description} key={note.id} onRemove={()=>deleteNotes(note.id)} onEdit={()=>setIsId(note.id)}/>
                                     : <DisplayNote onEdit={()=>setIsId(note.id)} 
                                     title={note.title} description={note.description} body={note.body} key={note.id} onClose={()=>setIsId(-1)}/>            
                                 )
-                            )
-                        }
+                            )): <h1 className="text-center font-black text-3xl text-white">Nothing to see</h1>
                             
+                        }                           
                         
                         <Button style={`absolute bottom-12 right-12 md:right-20 ms:bottom-20 bg-red-600 p-2 rounded shadow-white`} onClick={()=>setIsOpen(!isOpen)} text={"Add"}/>
 
