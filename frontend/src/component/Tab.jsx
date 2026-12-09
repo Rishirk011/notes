@@ -29,7 +29,7 @@ export default function Tabs({setIsOpen,isOpen,onAdd}){
     }
     return (
 
-        <div className="w-full h-screen flex justify-center items-center bg-white/10">
+        <div className="fixed inset-0 flex justify-center items-center bg-white/10">
 
             <div className="max-w-60 sm:max-w-72.5 md:max-w-80 max-h-88 sm:max-h-90 md:h-90  border shadow-sm shadow-inset shadow-white/80 rounded-md text-center p-3">
             

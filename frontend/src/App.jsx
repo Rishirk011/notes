@@ -9,9 +9,15 @@ export default function App(){
 
     const[isLoading,setIsLoading] = useState(false);
     const[isOpen,setIsOpen] = useState(false);
-    const[notes,setNotes] = useState([
-        {id:Date.now(),title:"rishi",description:"nothinng just a test naadu veedu kaadu ellam", body:"this is a test for testing"}
-    ]);
+    const[notes,setNotes] = useState(()=>{
+        const note = JSON.parse(localStorage.getItem('notes'));
+        return note? note:[];
+    });
+
+    useEffect(()=>{
+        const note = JSON.stringify(notes);
+        localStorage.setItem('notes',note);
+    },[notes]);
 
     const[isId,setIsId] = useState(-1);
 
@@ -38,7 +44,7 @@ export default function App(){
         <div className="relative h-screen">
             {
                 !isLoading ? <Loading/>:
-                <div>
+                <div className="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 justify-items-center">
                     {isOpen ? <Tabs setIsOpen={setIsOpen} isOpen={isOpen} onAdd={addNotes} />:
                     <> 
                         
