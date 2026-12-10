@@ -1,16 +1,57 @@
-# React + Vite
+# Notes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight notes app built with React and Vite. Create, edit, and delete notes; your notes are saved in your browser's `localStorage` and persist across page refreshes on that browser.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Create notes with a title, description, and body
+- Edit and delete notes
+- Save notes locally in the browser
+- Responsive interface styled with Tailwind CSS
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite
+- Tailwind CSS
+- JavaScript
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+Install [Node.js](https://nodejs.org/) and npm.
+
+### Install dependencies
+
+Run these commands from the `frontend` directory:
+
+```bash
+cd frontend
+npm install
+```
+
+### Start the development server
+
+```bash
+npm run dev
+```
+
+Vite prints the local URL in the terminal.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the app for production |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+## Data Storage
+
+The app stores notes in the browser's `localStorage` under the `notes` key. There is no backend or external database, so notes are specific to the browser and device where they were created.
+
+## Live Demo
+
+[Open Notes](https://frontend-sigma-six-2qtlnzlevn.vercel.app)
