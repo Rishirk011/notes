@@ -36,7 +36,7 @@ export default function Tabs({setIsOpen,isOpen,onAdd}){
                 <h1 className="font-mono text-2xl">Notes Uh</h1>
             
                 <form className="py-4" onSubmit={handleSubmit}>
-                    <input type="text" className="border-2 border-x-white border-y-pink-400 mb-3 focus:outline-none px-2 font-bold text-gray-300 placeholder:text-white" placeholder="Title" value={title} onChange={(e)=>setTitle(e.target.value)}/>
+                    <input type="text" className="border-2 border-x-white border-y-pink-400 mb-3 focus:outline-none px-2 font-bold text-gray-300 placeholder:text-white" placeholder="Title" value={title} onChange={(e)=>setTitle(e.target.value)} maxLength={30}/>
                     <input type="text" className="border-2 border-x-white border-y-pink-400 mb-3 focus:outline-none px-2 font-bold text-gray-300 placeholder:text-white" placeholder="Description" value={description} onChange={(e)=>setDescription(e.target.value)}/>
                     <textarea name="" id="" className="border border-x-white border-y-pink-400 my-2 px-2 focus:outline-none resize-none text-gray-300 placeholder:text-white" placeholder="Body" rows={'5'} value={body} onChange={(e)=>setBody(e.target.value)}></textarea>
                 </form>

@@ -1,5 +1,17 @@
+import { useState } from "react"
 import Button from "./Button"
-export default function DisplayNote({title,description,body,onClose}){
+import Loading from "./Loading";
+export default function DisplayNote({title,description,body,onClose,handleChange,id}){
+
+    const[t,setT] = useState(title);
+    const[d,setD] = useState(description);
+    const[b,setB] = useState(body);
+    const[isEditing,setIsEditing] = useState(false);
+
+    function handleSubmit(e){
+        e.preventDefault();
+        handleChange(id,{title:t,description:d,body:b});
+    }
 
     return (
         <div className="fixed inset-0 flex justify-center items-center bg-black">
@@ -9,13 +21,18 @@ export default function DisplayNote({title,description,body,onClose}){
                 <h1 className="font-mono text-2xl">Notes Uh</h1>
                     
                     <form className="py-4">
-                        <input type="text" className="border-2 border-x-white border-y-pink-400 mb-3 focus:outline-none px-2 font-bold text-gray-300 placeholder:text-white" placeholder="Title" value={title} readOnly/>
-                        <input type="text" className="border-2 border-x-white border-y-pink-400 mb-3 focus:outline-none px-2 font-bold text-gray-300 placeholder:text-white" placeholder="Description" value={description} readOnly/>
-                        <textarea name="" id="" className="border border-x-white border-y-pink-400 my-2 px-2 focus:outline-none resize-none text-gray-300 placeholder:text-white" placeholder="Body" rows={'5'} value={body} readOnly></textarea>
+                        <input type="text" className="border-2 border-x-white border-y-pink-400 mb-3 focus:outline-none px-2 font-bold text-gray-300 placeholder:text-white" placeholder="Title" value={t} readOnly={!isEditing} onFocus={()=>setIsEditing(true)} onChange={(e)=>setT(e.target.value)}/>
+                        <input type="text" className="border-2 border-x-white border-y-pink-400 mb-3 focus:outline-none px-2 font-bold text-gray-300 placeholder:text-white" placeholder="Description" value={b} readOnly={!isEditing} onFocus={()=>setIsEditing(true)} onChange={(e)=>setB(e.target.value)}/>
+                        <textarea className="border border-x-white border-y-pink-400 my-2 px-2 focus:outline-none resize-none text-gray-300 placeholder:text-white" placeholder="Body" rows={'5'} value={d} readOnly={!isEditing} onFocus={()=>setIsEditing(true)} onChange={(e)=>setD(e.target.value)}></textarea>
                     </form>
         
                     <div>
-                        <Button text={"close"} onClick={onClose} style={"mx-1 bg-blue-700"}/>
+                    {isEditing?
+                        <> 
+                            <Button text={"change"} onClick={handleSubmit} style={"mx-1 bg-blue-700"}/>
+                            <Button text={"cancel"} onClick={onClose} style={"mx-1 bg-red-600"}/>
+                        </>:
+                        <Button text={"close"} onClick={onClose} style={"mx-1 bg-red-600"}/>}
                     </div>
             
             </div>

@@ -27,6 +27,13 @@ export default function App(){
     function deleteNotes(id){
         setNotes((prev)=>prev.filter((note)=>note.id !== id));
     }
+    function editNote(id, updates){
+        setNotes((prev)=>(
+            prev.map((note)=>(
+                note.id == id?{...note,...updates}:note
+            ))
+        ))
+    }
 
     useEffect(()=>{ 
         
@@ -53,13 +60,13 @@ export default function App(){
                                 (
                                     note.id !== isId ?<Card title={note.title} description={note.description} key={note.id} onRemove={()=>deleteNotes(note.id)} onEdit={()=>setIsId(note.id)}/>
                                     : <DisplayNote onEdit={()=>setIsId(note.id)} 
-                                    title={note.title} description={note.description} body={note.body} key={note.id} onClose={()=>setIsId(-1)}/>            
+                                    title={note.title} description={note.description} body={note.body} key={note.id} onClose={()=>setIsId(-1)} handleChange={(id, updates)=>{ editNote(id, updates); setIsId(-1); }} id={note.id}/>            
                                 )
                             )): <h1 className="text-center font-black text-3xl text-white">Nothing to see</h1>
                             
                         }                           
                         
-                        <Button style={`absolute bottom-12 right-12 md:right-20 ms:bottom-20 bg-red-600 p-2 rounded shadow-white`} onClick={()=>setIsOpen(!isOpen)} text={"Add"}/>
+                        <Button style={`absolute bottom-12 right-12 md:right-20 ms:bottom-20 bg-red-600 p-2 rounded shadow-white`} onClick={()=>setIsOpen(!isOpen)} text={"Add"} />
 
                     </>        
                     }
